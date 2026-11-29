@@ -1,5 +1,7 @@
 # ReliefMerge AI
 
+**[Open the live demo](https://reliefmerge.awaiscoding-6990.chatgpt.site)** · Private preview; sign in with an authorized ChatGPT account.
+
 A local, single-coordinator hackathon MVP for turning fictional relief notes into verified demand. Based on the approved ReliefMerge Figma design: an operator inbox, an original-note panel, side-by-side duplicate review, and a demand summary.
 
 ## Run locally
@@ -24,5 +26,5 @@ Open http://127.0.0.1:4173 in Chrome or another recent browser. Run `npm test` t
 - Operator-entered notes are intentional in this first build. There is no live WhatsApp, Meta, or n8n integration.
 - Suggestions use local rules for common English and Roman Urdu examples. Unsupported or ambiguous cases remain unverified. A coordinator must review a request or explicitly confirm a duplicate. There is no external AI service.
 - This version binds to localhost by default and has no authentication or tenant isolation. Use sample notes only. Do not expose this build to the internet or enter real relief reports.
-- A free hosted demo can use Cloudflare Workers and D1 after adapting the Node/SQLite storage layer and securing access. No hosting account, external channel, or NGO is connected in this version.
+- The hosted demo uses a persistent D1 database for fictional sample sessions. This repository contains the local Node.js/SQLite build. No external messaging channel or NGO is connected.
 - Keep the initial verified baseline on `main`; use feature branches such as `feat/whatsapp-intake` for later work.
