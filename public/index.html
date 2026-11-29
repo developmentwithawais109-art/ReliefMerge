@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Local ReliefMerge AI coordinator demo"><title>ReliefMerge AI | Coordinator workspace</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script></head><body>
+<aside class="rail">
+ <div class="brand"><img class="mark" src="/logo.svg" alt=""><span>ReliefMerge <b>AI</b></span></div>
+ <div class="rail-title">Workspace</div>
+ <nav class="tabs" aria-label="Workspace">
+  <button class="tab" data-view="inbox" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 5h16l2 9v5H2v-5zm-2 9h6l2 2h4l2-2h6"/></svg>Operator inbox</button>
+  <button class="tab" data-view="review"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Duplicate review <span id="queue-count" class="badge review count">0</span></button>
+  <button class="tab" data-view="summary"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 3v17h17M9 16v-4m5 4V7m5 9v-6"/></svg>Demand summary</button>
+ </nav>
+ <div class="rail-bottom"><b>Sample workspace</b>No live relief data</div>
+</aside>
+<header class="top"><div class="shell topline"><div><span class="top-label">Flood response workspace</span><span class="workspace-name">Pakistan / Demo operations</span></div><span class="prototype"><i></i>LOCAL WORKING DEMO</span></div></header>
+<main class="main-area">
+ <div id="notice" class="notice" role="status" hidden></div>
+ <div id="screen"><p>Loading relief reports…</p></div>
+ <footer><span class="footer-left">Local demo · Use fictional notes only · Rule-based suggestions, no live AI</span><button type="button" id="reset" class="ghost">Reset demo</button></footer>
+</main>
+<dialog id="intake" aria-labelledby="intake-title"><form id="add-form">
+<h2 id="intake-title">Add a report</h2><p>Save the incoming channel and original wording. Use fictional notes only.</p>
+<label for="source">Source</label><select name="source" id="source" required><option value="">Select a channel</option><option>Hotline</option><option>Field desk</option><option>WhatsApp paste</option></select>
+<label for="original">Original note</label><textarea name="note" id="original" required maxlength="1800" dir="auto" placeholder="Chak 52 needs 20 water kits…"></textarea>
+<div class="controls end"><button type="button" data-close="intake" class="btn secondary">Cancel</button><button type="submit" class="btn">Save to inbox</button></div>
+</form></dialog>
+<dialog id="edit" aria-labelledby="edit-title"><form id="edit-form">
+<h2 id="edit-title">Check report details</h2><p>Review the suggested fields. The original note is never overwritten.</p>
+<label for="type">Report type</label><select name="type" id="type"><option value="unknown">Unknown</option><option value="request">Request</option><option value="question">Question</option></select>
+<div class="field-grid"><div><label for="village">Location</label><input id="village" name="village" maxlength="100"></div><div><label for="groupRef">Group reference (optional)</label><input id="groupRef" name="groupRef" maxlength="40"></div><div><label for="item">Item</label><input id="item" name="item" maxlength="60" list="items"><datalist id="items"><option value="ration packs"><option value="water kits"><option value="blankets"><option value="medicine kits"></datalist></div><div><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="999999" step="1"></div></div>
+<div class="controls end"><button type="button" data-close="edit" class="btn secondary">Cancel</button><button type="submit" class="btn">Save details</button></div>
+</form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><form id="reset-form"><h2 id="reset-title">Reset the demo?</h2><p>This removes reports added locally and restores the original four samples.</p><div class="controls end"><button type="button" data-close="reset-dialog" class="btn secondary">Cancel</button><button type="submit" class="btn danger">Reset samples</button></div></form></dialog>
+</body></html>
