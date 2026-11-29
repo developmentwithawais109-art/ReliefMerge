@@ -1,7 +1,5 @@
 # ReliefMerge AI
 
-**[Open the live demo](https://reliefmerge.awaiscoding-6990.chatgpt.site)** · Private preview; sign in with an authorized ChatGPT account.
-
 A local, single-coordinator hackathon MVP for turning fictional relief notes into verified demand. Based on the approved ReliefMerge Figma design: an operator inbox, an original-note panel, side-by-side duplicate review, and a demand summary.
 
 ## Run locally
